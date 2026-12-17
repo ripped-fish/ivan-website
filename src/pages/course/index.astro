@@ -2,7 +2,6 @@
 import '../../styles/global.css';
 
 const isDev = import.meta.env.DEV;
-const coursePurchaseUrl = 'https://the-editing-masterclass.learnworlds.com/payment?product_id=editing-masterclass&type=course&packageId=package_6b170222a2edb';
 ---
 
 <!doctype html>
@@ -38,7 +37,7 @@ const coursePurchaseUrl = 'https://the-editing-masterclass.learnworlds.com/payme
               </div>
             )
           }
-          <a class="btn course-nav-cta" href={coursePurchaseUrl} target="_blank" rel="noopener noreferrer" data-course-cta data-analytics-content="course_nav_offer">Get the course</a>
+          <a class="btn course-nav-cta" href="#offer" data-course-cta data-analytics-content="course_nav_waitlist">Join the waitlist</a>
         </div>
       </div>
     </nav>
@@ -49,11 +48,12 @@ const coursePurchaseUrl = 'https://the-editing-masterclass.learnworlds.com/payme
           <img src="/assets/hero-background.jpg" alt="Dramatic mountain sunrise photographed by Ivan Chan" />
         </div>
         <div class="wrap course-hero-content">
+          <span class="course-launch-pill">Launches Jan 2027</span>
           <div class="eyebrow">The Advanced Photo Editing Masterclass</div>
           <h1 class="display">Stop moving sliders.<br /><em>Start editing with a plan.</em></h1>
           <p>Learn the principles behind clean, powerful photo edits—so you can diagnose any image, choose the right tools, and make it look the way you actually imagined.</p>
           <div class="course-hero-actions">
-            <a class="btn course-primary-btn" href={coursePurchaseUrl} target="_blank" rel="noopener noreferrer" data-course-cta data-analytics-content="course_hero_offer">Get the course</a>
+            <a class="btn course-primary-btn" href="#offer" data-course-cta data-analytics-content="course_hero_waitlist">Join the waitlist</a>
             <a class="btn course-secondary-btn" href="#struggles">See how it works</a>
             <div class="course-lightroom">
               <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
@@ -341,23 +341,20 @@ const coursePurchaseUrl = 'https://the-editing-masterclass.learnworlds.com/payme
         </div>
       </section>
 
-      <section class="section course-offer" id="offer" data-reveal="scale">
-        <div class="wrap course-offer-card">
-          <div class="course-offer-copy">
-            <div class="eyebrow">The Advanced Photo Editing Masterclass</div>
-            <h2 class="display">Get the complete masterclass.</h2>
-            <p>Seven modules, the C.H.E.S.S. framework, guided exercises with included RAW files, full edit walkthroughs, and practical reference resources.</p>
-            <div class="course-guarantee">
-              <span aria-hidden="true">$</span>
-              <div><h3>30-day money-back guarantee</h3><p>Try the course for 30 days. If it isn’t right for you, send me an email and I’ll give you a full refund.</p></div>
-            </div>
+      <section class="price waitlist" id="offer" data-reveal="fade">
+        <div class="wrap price-card">
+          <div class="course-waitlist-photo">
+            <img src="/assets/course-waitlist-sunset.jpg" width="1440" height="1800" loading="lazy" alt="A photographer silhouetted on a rocky ridge against a vivid orange and purple sunset." />
           </div>
-          <div class="course-price-box">
-            <div class="course-price-label">Regular price</div>
-            <div class="course-price-regular">$298</div>
-            <div class="course-price-launch">$210</div>
-            <p><strong>Exclusive 30% course launch discount.</strong><br />Valid only till November 1, 2026. The lowest price you’ll ever get on this course.</p>
-            <a class="btn course-primary-btn" href={coursePurchaseUrl} target="_blank" rel="noopener noreferrer" data-course-cta data-analytics-content="course_offer_checkout">Get the course</a>
+          <div class="price-box course-waitlist" id="waitlist" data-course-cta>
+            <h2>Join the waitlist and get <span>30% off</span></h2>
+            <p class="waitlist-subtitle">Exclusive for waitlist and newsletter subscribers. <strong>Course launches Jan 2027</strong></p>
+            <p class="waitlist-newsletter-note">
+              You’ll also get my email newsletter with editing tips and stories from my travels. You can unsubscribe at any time.
+            </p>
+            <div class="kit-waitlist-embed" data-analytics-content="course_waitlist_form">
+              <script async data-uid="91552a8174" src="https://ivanpkchan.kit.com/91552a8174/index.js" is:inline></script>
+            </div>
           </div>
         </div>
       </section>
@@ -377,8 +374,8 @@ const coursePurchaseUrl = 'https://the-editing-masterclass.learnworlds.com/payme
       </section>
     </main>
 
-    <a class="btn course-floating-cta" href={coursePurchaseUrl} target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1" data-analytics-content="course_floating_offer">
-      Get the course
+    <a class="btn course-floating-cta" href="#offer" aria-hidden="true" tabindex="-1" data-analytics-content="course_floating_waitlist">
+      Join the waitlist
     </a>
 
     <footer>

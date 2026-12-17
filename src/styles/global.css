@@ -172,12 +172,7 @@ nav{position:absolute;z-index:4;top:0;left:0;right:0;color:white;padding:24px 0}
 .price-copy{padding:55px}.price-copy h2{font-size:clamp(3.2rem,5vw,5.7rem);margin:0}
 .price-box{background:var(--ink);color:white;padding:55px;display:flex;flex-direction:column;justify-content:center}
 .price-copy>p{max-width:720px;font-size:1.08rem;color:var(--muted)}
-.waitlist-benefits{display:grid;gap:14px;margin-top:32px}
-.waitlist-benefits article{display:grid;grid-template-columns:54px 1fr;gap:16px;border-top:1px solid var(--line);padding-top:18px}
-.waitlist-benefits article>span{width:54px;height:54px;border:1px solid var(--ink);border-radius:50%;background:var(--lime);display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;font-weight:700}
-.waitlist-benefits h3{margin:2px 0 4px;font-size:1.05rem}
-.waitlist-benefits p{margin:0;color:var(--muted);font-size:.93rem}
-.price-box>h3{margin:12px 0 24px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;letter-spacing:-.03em;line-height:1.08}
+.price-box>h3,.price-box.course-waitlist>h2{margin:12px 0 24px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;letter-spacing:-.03em;line-height:1.08}
 .waitlist-newsletter-note{margin:0 0 18px;border-left:3px solid var(--rust);padding-left:15px;color:rgba(255,255,255,.72);font-size:.9rem}
 .kit-waitlist-embed{min-height:180px}
 .kit-waitlist-embed .formkit-powered-by-convertkit-container{display:none!important}
@@ -384,8 +379,6 @@ footer{background:var(--ink);color:white;padding:35px 0}
  .midpage-waitlist{padding:24px;margin-top:50px}
  .midpage-waitlist .btn{width:100%}
  .price-copy,.price-box{padding:32px 24px}
- .waitlist-benefits article{grid-template-columns:46px 1fr;gap:12px}
- .waitlist-benefits article>span{width:46px;height:46px}
  .module{grid-template-columns:1fr}.module p{grid-column:auto}
  .masterclass-head{min-height:310px;padding-top:92px;margin-bottom:28px}
  .masterclass-pages{top:-6px;width:min(116vw,540px);opacity:.46}
@@ -468,6 +461,7 @@ footer{background:var(--ink);color:white;padding:35px 0}
   [data-reveal="left"]{transform:translateX(-54px)}
   [data-reveal="right"]{transform:translateX(54px)}
   [data-reveal="scale"]{transform:scale(.94)}
+  [data-reveal="fade"]{transform:none}
   [data-reveal].is-visible{opacity:1;transform:none}
 
   [data-stagger]>*{
@@ -784,6 +778,19 @@ footer{background:var(--ink);color:white;padding:35px 0}
 .course-hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,7,.9),rgba(6,9,7,.52) 55%,rgba(6,9,7,.13)),linear-gradient(0deg,rgba(6,9,7,.72),rgba(6,9,7,.08) 58%,rgba(6,9,7,.42))}
 .course-hero-content{position:relative;z-index:1;padding:180px 0 92px}
 .course-lightroom{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:1rem;font-weight:600;color:white}
+.course-launch-pill{display:inline-block;margin-bottom:18px;padding:7px 15px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:.85rem;font-weight:700}
+.course-page .price.waitlist{background:#343b30}
+.course-waitlist-photo{position:relative;min-width:0;padding-top:100%}
+.course-waitlist-photo img{position:absolute;inset:0;object-position:50% 68%}
+@media(max-width:900px){
+ .course-waitlist-photo{padding-top:0;height:min(100vw,480px)}
+}
+.waitlist .price-card:hover{transform:none}
+.course-waitlist{min-width:0}
+.price-box.course-waitlist>h2{margin:0 0 10px}
+.course-waitlist>h2 span{color:var(--lime);white-space:nowrap}
+.course-waitlist .waitlist-subtitle{margin:0 0 24px;font-weight:600}
+.course-waitlist .formkit-field:has(input[name="tags[]"][value="21743169"]){display:none!important}
 .course-hero .eyebrow{color:var(--lime)}
 .course-hero h1{max-width:900px;margin:.18em 0 .22em;font-size:clamp(3.7rem,6.8vw,6.7rem)}
 .course-hero h1 em{color:var(--lime);font-weight:400}
