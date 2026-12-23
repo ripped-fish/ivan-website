@@ -31,3 +31,6 @@ Videos/
 
 # local image masters are replaced by optimized web copies
 Images/
+
+# Local travel gallery source photographs
+/Gallery/

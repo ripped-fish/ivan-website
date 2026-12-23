@@ -1,10 +1,10 @@
 ---
 import '../styles/blog.css';
+import SiteLinks from '../components/SiteLinks.astro';
 
 const title = 'Ivan Chan Photography';
 const description =
-  'Canadian travel and adventure photographer helping you create more visually impactful photos.';
-const isDev = import.meta.env.DEV;
+  'Travel and adventure photography and filmmaking for brands and destinations, plus photography courses and editing guides by Ivan Chan.';
 ---
 
 <!doctype html>
@@ -26,26 +26,7 @@ const isDev = import.meta.env.DEV;
     <header class="site-header home-site-header">
       <nav class="nav" aria-label="Main navigation">
         <a class="brand" href="/">IVAN <span>Chan</span></a>
-        <div class="nav-links">
-          <a href="/">Home</a>
-          <a href="/blog/">Blog</a>
-          <a href="/commercial/">Commercial</a>
-          <a href="/course/">Course</a>
-          {
-            isDev && (
-              <div class="dev-menu">
-                <button type="button" class="dev-menu-toggle">Dev</button>
-                <div class="dev-menu-list" role="menu" aria-label="Development pages">
-                  <a href="/masking-guide/" role="menuitem">Masking Guide</a>
-                  <a href="/newsletter/" role="menuitem">Newsletter</a>
-                  <a href="/links/" role="menuitem">Links</a>
-                  <a href="/commercial/" role="menuitem">Commercial</a>
-                  <a href="/portfolio/" role="menuitem">Portfolio</a>
-                </div>
-              </div>
-            )
-          }
-        </div>
+        <SiteLinks />
       </nav>
     </header>
 
@@ -55,27 +36,49 @@ const isDev = import.meta.env.DEV;
         <div class="home-hero-overlay" aria-hidden="true"></div>
         <div class="article-shell home-hero-grid">
           <div class="home-hero-copy">
-            <h1>Helping You Create More <span>Visually Impactful</span> Photos</h1>
-            <p>Landscape | Travel | Adventure</p>
+            <h1>Travel &amp; Adventure<br/><span>Photographer &amp; Filmmaker</span></h1>
+            <div class="home-actions">
+              <a href="#work">Work With Me</a>
+              <a href="/course/">Learn Photography</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="home-about" data-reveal>
+      <section id="work" class="article-shell work-grid" aria-label="Work with me">
+        <a href="/commercial/">
+          <img src="/assets/portfolio/hero-stormtech.jpg" alt="" />
+          <span>Brands ↗</span>
+        </a>
+        <a href="/commercial/tourism/">
+          <img src="/assets/portfolio/harrison-river-valley/hero.jpg" alt="" />
+          <span>Tourism &amp; Destinations ↗</span>
+        </a>
+      </section>
+
+      <section class="client-strip" aria-label="Trusted clients" data-reveal>
+        <div class="article-shell">
+          <div class="client-head">
+            <h2>Selected clients</h2>
+          </div>
+          <div class="client-grid" data-stagger>
+            <img src="/assets/home/brand-hero.png" alt="" />
+            <img src="/assets/home/client-1.png" alt="Commercial photography sample" />
+            <img src="/assets/home/client-sawyer.png" alt="Sawyer commercial photography sample" />
+            <img src="/assets/home/client-gsi.png" alt="GSI commercial photography sample" />
+            <img src="/assets/home/client-stormtech.png" alt="Stormtech commercial photography sample" />
+            <img class="adobe-logo" src="/assets/home/adobe-logo.svg" alt="Adobe" />
+          </div>
+        </div>
+      </section>
+
+      <section class="home-about" id="about" data-reveal>
         <div class="article-shell about-grid">
           <div class="about-copy">
             <h2>Hey, I’m Ivan</h2>
-            <p>
-              I’m a Canadian travel and adventure photographer that’s explored <strong>40+ countries</strong>. I’ve
-              spent thousands of hours in <strong>Lightroom &amp; Photoshop</strong> learning and refining techniques to
-              make photos look however I desire and create <span class="marker">clean, visually impactful images.</span>
-            </p>
-            <p>
-              <strong>
-                I’m here to share all the knowledge and skills I’ve learned over the years to accelerate your progress
-                as an editor and help you create the photos of your dreams.
-              </strong>
-            </p>
+            <p>I’m a Canadian photographer and filmmaker. I’ve explored <strong>40+ countries</strong>, and some of my favourite images have come from the moments between destinations.</p>
+            <p>I work with outdoor brands and tourism teams to tell those stories. I also teach photographers how I use Lightroom and Photoshop to bring out the light, colour, and depth in a scene.</p>
+            <p><a href="/course/">Explore my course</a> &nbsp; · &nbsp; <a href="/masking-guide/">Get the free masking guide</a></p>
             <div class="social-row" aria-label="Social links">
               <a href="https://www.instagram.com/ivanpkhc/" target="_blank" rel="noopener" data-analytics-content="home_instagram">
                 <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -96,22 +99,6 @@ const isDev = import.meta.env.DEV;
           </div>
           <div class="home-hero-media">
             <img src="/assets/home/ivan-portrait.jpg" alt="" />
-          </div>
-        </div>
-      </section>
-
-      <section class="client-strip" aria-label="Trusted clients" data-reveal>
-        <div class="article-shell">
-          <div class="client-head">
-            <h2>Trusted by these Amazing Clients</h2>
-          </div>
-          <div class="client-grid" data-stagger>
-            <img src="/assets/home/brand-hero.png" alt="" />
-            <img src="/assets/home/client-1.png" alt="Commercial photography sample" />
-            <img src="/assets/home/client-sawyer.png" alt="Sawyer commercial photography sample" />
-            <img src="/assets/home/client-gsi.png" alt="GSI commercial photography sample" />
-            <img src="/assets/home/client-stormtech.png" alt="Stormtech commercial photography sample" />
-            <img class="adobe-logo" src="/assets/home/adobe-logo.svg" alt="Adobe" />
           </div>
         </div>
       </section>

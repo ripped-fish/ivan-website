@@ -1,10 +1,10 @@
 ---
 import '../../styles/global.css';
+import SiteLinks from '../../components/SiteLinks.astro';
 
 const title = 'Newsletter - Ivan Chan Photography';
 const description =
   'Subscribe to Ivan Chan’s newsletter for practical editing tips, inspiring shoot locations, behind-the-scenes stories, and resources for better photography.';
-const isDev = import.meta.env.DEV;
 ---
 
 <!doctype html>
@@ -26,26 +26,7 @@ const isDev = import.meta.env.DEV;
     <nav class="masking-nav newsletter-nav">
       <div class="wrap nav-inner">
         <a class="brand" href="/">IVAN <span>Chan</span></a>
-        <div class="nav-links">
-          <a href="/">Home</a>
-          <a href="/blog/">Blog</a>
-          <a href="/commercial/">Commercial</a>
-          <a href="/course/">Course</a>
-          {
-            isDev && (
-              <div class="dev-menu">
-                <button type="button" class="dev-menu-toggle">Dev</button>
-                <div class="dev-menu-list" role="menu" aria-label="Development pages">
-                  <a href="/masking-guide/" role="menuitem">Masking Guide</a>
-                  <a href="/newsletter/" role="menuitem">Newsletter</a>
-                  <a href="/links/" role="menuitem">Links</a>
-                  <a href="/commercial/" role="menuitem">Commercial</a>
-                  <a href="/portfolio/" role="menuitem">Portfolio</a>
-                </div>
-              </div>
-            )
-          }
-        </div>
+        <SiteLinks />
       </div>
     </nav>
 

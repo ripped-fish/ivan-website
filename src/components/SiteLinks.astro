@@ -1,0 +1,85 @@
+---
+const work = [
+  ['Brands', '/commercial/'],
+  ['Tourism & Destinations', '/commercial/tourism/'],
+];
+const learn = [
+  ['Photography Course', '/course/'],
+  ['Free Masking Guide', '/masking-guide/'],
+  ['Blog', '/blog/'],
+  ['Newsletter', '/newsletter/'],
+];
+---
+<div class="site-links">
+  <button class="mobile-toggle" aria-expanded="false" aria-controls="site-options">Menu ☰</button>
+  <div id="site-options">
+    {[{ label: 'Work With Me', links: work }, { label: 'Learn', links: learn }].map(({label, links}, index) => (
+      <>
+        {index === 1 && <a href="/portfolio/">Portfolio</a>}
+        <details name="site-menu">
+          <summary>{label}</summary>
+          <div class="submenu">
+            {links.map(([name, href]) => <a href={href}>{name}</a>)}
+          </div>
+        </details>
+      </>
+    ))}
+    <a class="contact" href="mailto:partnerships@ivanpkchan.com">Get in Touch</a>
+
+  </div>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('.site-links')!;
+  const toggle = root.querySelector('button')!;
+  const close = () => {
+    root.querySelectorAll('details').forEach(menu => menu.open = false);
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+  toggle.onclick = () => {
+    if (toggle.getAttribute('aria-expanded') === 'true') close();
+    else toggle.setAttribute('aria-expanded', 'true');
+  };
+  for (const type of ['click', 'focusin']) {
+    document.addEventListener(type, event => {
+      const target = event.target as Element;
+      if (!root.contains(target)) close();
+      else if (!target.closest('details')) root.querySelectorAll('details').forEach(menu => menu.open = false);
+    });
+  }
+  root.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const menu = root.querySelector<HTMLDetailsElement>('details[open]');
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+</script>
+<style>
+  .site-links { position:relative; font:800 .76rem/1.35 system-ui,sans-serif; letter-spacing:.075em; text-transform:uppercase }
+  #site-options { display:flex; align-items:center; gap:clamp(14px,2vw,32px) }
+  details { position:relative }
+  summary, .mobile-toggle, #site-options a {
+    display:flex; align-items:center; min-height:42px; color:inherit; text-decoration:none; cursor:pointer; white-space:nowrap;
+  }
+  summary { list-style:none }
+  summary::-webkit-details-marker { display:none }
+  summary::after { content:''; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); margin-left:9px }
+  details[open] summary::after { transform:translateY(2px) rotate(225deg) }
+  .submenu, .contact, .mobile-toggle { border-radius:24px; background:#d9f26c; color:#111310!important; padding:0 18px }
+  .mobile-toggle { display:none; font:inherit; letter-spacing:inherit; text-transform:inherit; border:0 }
+  .submenu { position:absolute; left:-18px; top:100%; background:#fbfaf6; padding:8px; border-radius:10px; min-width:210px; box-shadow:0 12px 38px #1113 }
+  .submenu a { padding:0 12px; border-radius:6px }
+  .submenu a:hover, .contact:hover { background:#e6f6a7 }
+  summary:hover, #site-options > a:not(.contact):hover { text-decoration:underline; text-underline-offset:6px }
+  @media(max-width:960px) {
+    .mobile-toggle { display:flex }
+    #site-options { display:none; position:absolute; right:0; top:calc(100% + 8px); width:min(310px,90vw); max-height:75dvh; overflow:auto; background:#fbfaf6; color:#111310; padding:14px 22px; border-radius:12px; box-shadow:0 12px 38px #1113 }
+    .mobile-toggle[aria-expanded=true] + #site-options { display:block }
+    .submenu { position:static; box-shadow:none; padding:0; font-size:.72rem }
+    .contact { justify-content:center; margin-top:8px }
+  }
+</style>

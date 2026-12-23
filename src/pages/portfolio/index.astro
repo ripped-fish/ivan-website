@@ -1,5 +1,6 @@
 ---
 import '../../styles/global.css';
+import SiteLinks from '../../components/SiteLinks.astro';
 import { portfolioBrands } from '../../data/portfolio';
 
 const finalBrandSlugs = new Set(['stormtech', 'hibear']);
@@ -10,7 +11,6 @@ const campaignBrands = [
 
 const title = 'Portfolio - Ivan Chan';
 const description = 'Selected commercial, outdoor, and adventure photography campaigns by Ivan Chan.';
-const isDev = import.meta.env.DEV;
 ---
 
 <!doctype html>
@@ -32,26 +32,7 @@ const isDev = import.meta.env.DEV;
     <nav class="masking-nav commercial-nav">
       <div class="wrap nav-inner">
         <a class="brand" href="/">IVAN <span>Chan</span></a>
-        <div class="nav-links">
-          <a href="/">Home</a>
-          <a href="/blog/">Blog</a>
-          <a href="/commercial/">Commercial</a>
-          <a href="/course/">Course</a>
-          {
-            isDev && (
-              <div class="dev-menu">
-                <button type="button" class="dev-menu-toggle">Dev</button>
-                <div class="dev-menu-list" role="menu" aria-label="Development pages">
-                  <a href="/masking-guide/" role="menuitem">Masking Guide</a>
-                  <a href="/newsletter/" role="menuitem">Newsletter</a>
-                  <a href="/links/" role="menuitem">Links</a>
-                  <a href="/commercial/" role="menuitem">Commercial</a>
-                  <a href="/portfolio/" role="menuitem">Portfolio</a>
-                </div>
-              </div>
-            )
-          }
-        </div>
+        <SiteLinks />
       </div>
     </nav>
 
@@ -60,11 +41,11 @@ const isDev = import.meta.env.DEV;
         <div class="wrap" data-reveal>
           <div class="eyebrow">Selected Work</div>
           <h1 class="display">Campaigns</h1>
-          <p>Commercial stories created with outdoor brands in the places their products come alive.</p>
+          <p>Photography and film for outdoor brands and travel destinations.</p>
         </div>
       </header>
 
-      <section class="portfolio-index" aria-label="Brand campaigns">
+      <section class="portfolio-index" aria-label="Selected campaigns">
         <div class="wrap portfolio-card-grid" data-stagger>
           {
             campaignBrands.map((brand) => (

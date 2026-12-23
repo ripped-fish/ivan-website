@@ -1,11 +1,11 @@
 ---
 import '../../../styles/blog.css';
+import SiteLinks from '../../../components/SiteLinks.astro';
 
 const assetPath = '/assets/blog/adding-drama-to-your-skies-naturally';
 const title = 'Adding Drama to Your Skies Naturally in Lightroom';
 const description =
   'A dramatic sky can transform a good photo into a breathtaking one, but if done poorly, it can look fake and distract from your subject.';
-const isDev = import.meta.env.DEV;
 ---
 
 <!doctype html>
@@ -26,26 +26,7 @@ const isDev = import.meta.env.DEV;
     <header class="site-header">
       <nav class="nav" aria-label="Main navigation">
         <a class="brand" href="/">IVAN <span>Chan</span></a>
-        <div class="nav-links">
-          <a href="/">Home</a>
-          <a href="/blog/">Blog</a>
-          <a href="/commercial/">Commercial</a>
-          <a href="/course/">Course</a>
-          {
-            isDev && (
-              <div class="dev-menu">
-                <button type="button" class="dev-menu-toggle">Dev</button>
-                <div class="dev-menu-list" role="menu" aria-label="Development pages">
-                  <a href="/masking-guide/" role="menuitem">Masking Guide</a>
-                  <a href="/newsletter/" role="menuitem">Newsletter</a>
-                  <a href="/links/" role="menuitem">Links</a>
-                  <a href="/commercial/" role="menuitem">Commercial</a>
-                  <a href="/portfolio/" role="menuitem">Portfolio</a>
-                </div>
-              </div>
-            )
-          }
-        </div>
+        <SiteLinks />
       </nav>
     </header>
 

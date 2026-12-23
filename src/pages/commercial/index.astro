@@ -1,10 +1,10 @@
 ---
 import '../../styles/global.css';
+import SiteLinks from '../../components/SiteLinks.astro';
 
-const title = 'Commercial Photography - Ivan Chan';
+const title = 'Brand Photography & Filmmaking | Ivan Chan';
 const description =
   'Outdoor and adventure commercial photography campaigns for brands that need content built to capture attention and drive sales.';
-const isDev = import.meta.env.DEV;
 
 const gallery = [
   'ivanpkhc_390768711_1391327778453320_49416044117332437_n-819x1024.jpg',
@@ -35,26 +35,7 @@ const gallery = [
     <nav class="masking-nav commercial-nav">
       <div class="wrap nav-inner">
         <a class="brand" href="/">IVAN <span>Chan</span></a>
-        <div class="nav-links">
-          <a href="/">Home</a>
-          <a href="/blog/">Blog</a>
-          <a href="/commercial/">Commercial</a>
-          <a href="/course/">Course</a>
-          {
-            isDev && (
-              <div class="dev-menu">
-                <button type="button" class="dev-menu-toggle">Dev</button>
-                <div class="dev-menu-list" role="menu" aria-label="Development pages">
-                  <a href="/masking-guide/" role="menuitem">Masking Guide</a>
-                  <a href="/newsletter/" role="menuitem">Newsletter</a>
-                  <a href="/links/" role="menuitem">Links</a>
-                  <a href="/commercial/" role="menuitem">Commercial</a>
-                  <a href="/portfolio/" role="menuitem">Portfolio</a>
-                </div>
-              </div>
-            )
-          }
-        </div>
+        <SiteLinks />
       </div>
     </nav>
 
@@ -65,10 +46,9 @@ const gallery = [
         </div>
         <div class="wrap commercial-hero-copy" data-reveal>
           <div class="eyebrow">Outdoor &amp; Adventure Photography</div>
-          <h1 class="display">Elevate your brand with content that <span class="commercial-highlight">actually sells.</span></h1>
+          <h1 class="display">Your gear, out in <span class="commercial-highlight">its element.</span></h1>
           <p>
-            Strategic photo and video campaigns for outdoor brands that need attention, trust, and imagery that turns
-            interest into action.
+            I photograph and film outdoor products in the places people use them, from a rain-soaked trail to a high alpine campsite.
           </p>
           <div class="hero-actions">
             <a class="btn btn-dark" href="https://calendly.com/ivanpkhchan/15min" target="_blank" rel="noopener noreferrer" data-analytics-content="commercial_hero_discovery_call">Book a Discovery Call</a>
