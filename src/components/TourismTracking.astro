@@ -1,0 +1,24 @@
+---
+const pixel = import.meta.env.PUBLIC_TOURISM_PIXEL_ID ?? "2408514746255616";
+---
+{pixel && /^\d+$/.test(pixel) && (
+  <aside id="tourism-preferences" data-pixel={pixel} aria-label="Advertising preferences" hidden>
+    <button id="tourism-settings" hidden>Advertising preferences</button>
+    <div role="region" aria-label="Meta advertising cookies" hidden>
+      <p>May I use Meta advertising cookies? Meta will receive page visits, contact clicks, successful inquiries and bookings to measure ads and build audiences. Your choice is optional. You can change it here anytime.</p>
+      <button data-choice="no">Decline</button>
+      <button data-choice="yes">Accept</button>
+    </div>
+  </aside>
+)}
+<script>
+  import { start } from '../scripts/tourism-meta.mjs';
+  const prefs = document.querySelector<HTMLElement>('#tourism-preferences');
+  if (prefs && location.hostname === 'ivanpkchan.com') start(window, document, prefs);
+</script>
+<style>
+  aside {text-align:center;padding:1rem}
+  aside div {position:fixed;bottom:1rem;left:1rem;right:1rem;max-width:32rem;background:#172126;color:white;padding:1.2rem;border-radius:1rem;z-index:10000;box-shadow:0 4px 30px #0004;max-height:80vh;overflow:auto}
+  aside p {font:normal 1rem/1.45 system-ui;margin:0 0 .8rem;color:white}
+  aside button {font:inherit;background:transparent;color:inherit;cursor:pointer;border:1px solid currentColor;border-radius:2rem;padding:.6rem 1rem;margin:.25rem}
+</style>
