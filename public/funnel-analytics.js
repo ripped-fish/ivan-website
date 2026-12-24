@@ -115,13 +115,13 @@
     observer.observe(form);
   };
 
-  const scanForms = () => document.querySelectorAll("form").forEach(observeForm);
+  const scanForms = () => document.querySelectorAll("form:not([data-inquiry])").forEach(observeForm);
   scanForms();
   new MutationObserver(scanForms).observe(document.body, { childList: true, subtree: true });
 
   document.addEventListener("submit", (event) => {
     const form = event.target;
-    if (!(form instanceof HTMLFormElement)) return;
+    if (!(form instanceof HTMLFormElement) || form.matches("[data-inquiry]")) return;
     const id = formId(form);
     const placement = analyticsContent(form);
     track("newsletter_signup", { formId: id, verificationStatus: "submitted_unverified", metadata: { placement } });

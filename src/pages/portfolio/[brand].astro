@@ -1,5 +1,7 @@
 ---
 import '../../styles/global.css';
+import HarrisonDeliverables from '../../components/HarrisonDeliverables.astro';
+import CampaignTimeline from '../../components/CampaignTimeline.astro';
 import SiteLinks from '../../components/SiteLinks.astro';
 import { portfolioBrands, type PortfolioBrand } from '../../data/portfolio';
 
@@ -48,11 +50,22 @@ const description = `${brand.summary} Campaign by Ivan Chan.`;
         <div class="portfolio-project-shade" aria-hidden="true"></div>
         <div class="wrap portfolio-project-heading" data-reveal>
           <a class="portfolio-back-link" href="/portfolio/"><span aria-hidden="true">←</span> All campaigns</a>
-          <h1 class="display">{brand.name}</h1>
+          <h1 class:list={['display', { 'activity-title': brand.activities }]}>{brand.name}</h1>
         </div>
       </header>
 
-      <section class="portfolio-project-gallery" aria-label={`${brand.name} campaign media`}>
+      <section class:list={['portfolio-project-gallery', { 'activity-gallery': brand.activities }]} aria-label={`${brand.name} campaign media`}>
+        {brand.activities && (
+          <CampaignTimeline activities={brand.activities} slug={brand.slug}>
+            {brand.slug === 'harrison-river-valley' && (
+              <div class="campaign-intro" data-reveal>
+                <p>For Harrison River Valley, I was tasked with creating epic imagery that could be used across social media marketing, ad creative, and websites to inspire people to visit the area.</p>
+                <p>Over 3 overnight trips, I captured a wide range of activities and stays with a focus on outdoor adventure, particularly highlighting the <em>Season of the Wild</em>, the period in the fall when the area comes to life with wildlife - salmon, sturgeon, and eagles by the thousands.</p>
+              </div>
+              <HarrisonDeliverables />
+            )}
+          </CampaignTimeline>
+        )}
         {
           brand.images.length > 0 && (
             <div class:list={['wrap', 'portfolio-grid', { 'portfolio-grid-original': brand.galleryLayout === 'original', 'is-visible': brand.images.length > 12 }]} data-stagger>
@@ -157,3 +170,11 @@ const description = `${brand.summary} Campaign by Ivan Chan.`;
     <script src="/funnel-analytics.js" is:inline></script>
   </body>
 </html>
+
+<style>
+  .portfolio-project-heading .activity-title { font-size:clamp(2.7rem,6.5vw,6.5rem); text-wrap:balance }
+  .campaign-intro { max-width:70ch; margin:0 auto clamp(32px,4vw,56px); font-size:clamp(1rem,1.3vw,1.2rem); line-height:1.7 }
+  .campaign-intro p { margin:0 }
+  .campaign-intro p + p { margin-top:1em }
+  .portfolio-project-gallery.activity-gallery { background:#eae0cf }
+</style>

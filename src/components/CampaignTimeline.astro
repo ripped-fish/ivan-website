@@ -1,0 +1,108 @@
+---
+import type { CampaignActivity } from '../data/harrison';
+
+interface Props {
+  activities: CampaignActivity[];
+  slug: string;
+}
+
+const { activities, slug } = Astro.props;
+const base = `/assets/portfolio/${slug}/activities`;
+---
+<div class="wrap timeline">
+  <slot />
+  <div id="commercial-images">
+    <div data-reveal>
+      <h2 class="eyebrow" id="activity-index">Activities covered</h2>
+      <div class="activity-links" role="navigation" aria-labelledby="activity-index">
+        {activities.map(({id, title}) => <a href={`#${id}`}>{title}</a>)}
+      </div>
+    </div>
+    <ol>
+      {activities.map(({id, title, rows}) => (
+        <li id={id}>
+          <h2 data-reveal="fade">{title}</h2>
+          <div class="photos">
+            {rows.map(row => (
+              <div class="photo-row">
+                {row.map(({name, width, height, alt}) => (
+                  <button
+                    type="button"
+                    class="portfolio-image-button"
+                    data-reveal
+                    style={`--ratio:${width / height}`}
+                    data-portfolio-image={`${base}/${id}/${name}.webp`}
+                    data-portfolio-alt={alt}
+                    aria-label={`Enlarge photo from ${title}: ${alt}`}
+                  >
+                    <img src={`${base}/${id}/${name}-sm.webp`} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+<a class="back-top" href="#top" aria-label="Back to top" title="Back to top" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 20V4m-7 7 7-7 7 7" />
+  </svg>
+</a>
+
+<script>
+  const backTop = document.querySelector<HTMLAnchorElement>('.back-top');
+  if (backTop) {
+    const update = () => { backTop.hidden = window.scrollY < 300; };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>
+
+<style>
+  .timeline { --gap:clamp(8px,1vw,14px); --pill:clamp(176px,19vw,238px); color:#15221e }
+  #activity-index { text-align:center; margin:0 0 16px }
+  .back-top:not([hidden]) {
+    position:fixed; right:clamp(16px,2vw,32px); bottom:calc(20px + env(safe-area-inset-bottom));
+    z-index:20; display:grid; place-items:center; width:48px; height:48px;
+    background:#15221e; color:var(--lime); border-radius:50%; box-shadow:0 3px 16px #0003;
+  }
+  .back-top:hover, .back-top:focus-visible { background:var(--lime); color:#15221e }
+  .activity-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:clamp(36px,5vw,72px) }
+  .activity-links a {
+    padding:9px 18px; border:1px solid #15221e50; border-radius:999px;
+    text-decoration:none; font-weight:700; font-size:.9rem;
+  }
+  .activity-links a:hover, .activity-links a:focus-visible { background:var(--lime); border-color:transparent }
+  ol { padding:0; margin:0; list-style:none }
+  li { position:relative; display:grid; grid-template-columns:var(--pill) minmax(0,1fr); gap:clamp(20px,3vw,48px); scroll-margin-top:24px }
+  li:not(:last-child) { padding-bottom:clamp(48px,6vw,92px) }
+  li:not(:last-child)::before {
+    content:''; position:absolute; left:calc(var(--pill) / 2); inset-block:0;
+    width:1px; background:#15221e66;
+  }
+  li h2 {
+    position:sticky; top:24px; align-self:start; margin:0; padding:14px 16px; text-wrap:balance;
+    background:#15221e; color:var(--lime); text-align:center; border-radius:999px;
+    font:italic clamp(1.15rem,1.6vw,1.4rem)/1.2 Georgia,serif;
+  }
+  .photos { display:grid; gap:var(--gap); grid-template-columns:minmax(0,1fr) }
+  .photo-row { display:flex; gap:var(--gap) }
+  .photo-row button { flex:var(--ratio) 1 0%; min-width:0; aspect-ratio:var(--ratio) }
+  .photo-row button:focus-visible { outline-color:#15221e }
+  @media (min-width:761px) and (prefers-reduced-motion:no-preference) {
+    .photo-row button:nth-child(2) { transition-delay:80ms }
+    .photo-row button:nth-child(3) { transition-delay:160ms }
+    .photo-row button:nth-child(4) { transition-delay:240ms }
+  }
+  @media (max-width:760px) {
+    .activity-links a { padding:8px 12px }
+    li { display:block; padding-left:18px }
+    li:not(:last-child)::before { left:0; top:18px; bottom:-18px }
+    li h2 { position:relative; top:auto; width:fit-content; margin:0 0 14px -28px; font-size:1.18rem; padding:9px 18px }
+    .photo-row { display:grid; grid-template-columns:minmax(0,1fr) }
+    .photo-row button { width:100% }
+  }
+</style>

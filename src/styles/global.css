@@ -185,11 +185,11 @@ nav{position:absolute;z-index:4;top:0;left:0;right:0;color:white;padding:24px 0}
 .small{font-size:.86rem;color:var(--muted)}
 .price-box .small{color:rgba(255,255,255,.6)}
 .faq-list{max-width:900px}
-details{border-top:1px solid var(--line);padding:22px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:800;font-size:1.1rem}
+.faq-list details{border-top:1px solid var(--line);padding:22px 0}
+.faq-list details:last-child{border-bottom:1px solid var(--line)}
+.faq-list summary{cursor:pointer;font-weight:800;font-size:1.1rem}
 .faq-subtitle{margin:22px 0 8px;font-size:.86rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
-details p{color:var(--muted);max-width:760px}
+.faq-list details p{color:var(--muted);max-width:760px}
 .final-cta{position:relative;min-height:720px;color:white;display:flex;align-items:center;text-align:center;overflow:hidden}
 .final-cta:after{content:"";position:absolute;inset:0;background:rgba(6,10,7,.62)}
 .final-cta img{position:absolute;inset:0}
@@ -524,9 +524,9 @@ footer{background:var(--ink);color:white;padding:35px 0}
   }
   .gallery figure:hover figcaption{transform:none;opacity:1}
 
-  details{transition:background .3s ease}
-  details:hover{background:rgba(185,95,63,.035)}
-  details[open] p{animation:accordionIn .4s var(--ease-out)}
+  .faq-list details{transition:background .3s ease}
+  .faq-list details:hover{background:rgba(185,95,63,.035)}
+  .faq-list details[open] p{animation:accordionIn .4s var(--ease-out)}
 
   .final-cta img{transform:scale(1.08)}
   .final-cta.is-visible img{transform:scale(1)}

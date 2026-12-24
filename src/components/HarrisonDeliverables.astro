@@ -1,0 +1,88 @@
+---
+const posts = ['DeFETkwkgdP', 'DfAP8WkmiUy', 'DfC0jMzGrdx', 'DgsXZBmkZ0L', 'Dg5P2xNESbc']
+  .map(code => `https://www.instagram.com/p/${code}/`);
+---
+<section class="deliverables" aria-labelledby="deliverables-title" data-reveal>
+  <h2 class="eyebrow" id="deliverables-title">Deliverables</h2>
+  <div class="choices">
+    <button type="button" aria-pressed="true" aria-controls="commercial-images">
+      <span>110 Commercially Licensed Images</span>
+      <small>View commercial images</small>
+    </button>
+    <button type="button" aria-pressed="false" aria-controls="collaborations">
+      <span>{posts.length} Instagram Collaborations</span>
+      <small>View collaborations</small>
+    </button>
+  </div>
+</section>
+<section id="collaborations" aria-label="Instagram collaborations" hidden>
+  <div class="post-grid">
+    {posts.map((url, index) => (
+      <article>
+        <div class="post-heading">
+          <span class="eyebrow">Post 0{index + 1}</span>
+          <a href={`${url}?img_index=1`} target="_blank" rel="noopener noreferrer"
+             aria-label={`View post ${index + 1} on Instagram (opens in a new tab)`}>View on Instagram ↗</a>
+        </div>
+        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink={url} data-instgrm-version="14">
+          <a href={url} target="_blank" rel="noopener noreferrer">Open post {index + 1} on Instagram</a>
+        </blockquote>
+      </article>
+    ))}
+  </div>
+  <button class="return" type="button">← View commercial images</button>
+</section>
+<script>
+  const gallery = document.getElementById('commercial-images')!;
+  const posts = document.getElementById('collaborations')!;
+  const choices = document.querySelectorAll<HTMLButtonElement>('.deliverables button');
+  let requested = false;
+
+  function showPanel(id: string) {
+    const showPosts = id === posts.id;
+    gallery.hidden = showPosts;
+    posts.hidden = !showPosts;
+    choices.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === id));
+    });
+    if (showPosts && !requested) {
+      requested = true;
+      const script = document.createElement('script');
+      script.src = 'https://www.instagram.com/embed.js';
+      script.async = true;
+      script.onerror = () => { requested = false; script.remove(); };
+      document.body.append(script);
+    }
+  }
+
+  choices.forEach(button => {
+    button.addEventListener('click', () => showPanel(button.getAttribute('aria-controls')!));
+  });
+  posts.querySelector('.return')!.addEventListener('click', () => {
+    showPanel(gallery.id);
+    choices[0].focus({ preventScroll:true });
+    choices[0].scrollIntoView({ block:'center' });
+  });
+</script>
+<style>
+  .deliverables { text-align:center; margin-bottom:clamp(32px,4vw,56px) }
+  h2 { margin:0 0 16px }
+  .choices, .post-grid { display:flex; flex-wrap:wrap; justify-content:center }
+  .choices { gap:14px 12px }
+  button { background:none; border:0; padding:0; font:inherit; color:inherit; cursor:pointer }
+  button span { display:block; background:var(--lime); border-radius:999px; padding:10px 18px; font-size:.9rem; font-weight:750 }
+  button[aria-pressed=true] span { box-shadow:inset 0 0 0 2px currentColor }
+  small, .return, .post-heading a { font-size:.82rem; font-weight:650; text-decoration:underline; text-underline-offset:4px }
+  small { display:block; margin-top:8px }
+  [aria-pressed=true] small { visibility:hidden }
+  .post-grid { gap:42px 28px; align-items:flex-start }
+  article { flex:0 1 500px; min-width:0 }
+  .post-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px }
+  blockquote { padding:40px 12px; background:var(--cream); text-align:center }
+  article :global(.instagram-media) { width:100% !important; min-width:0 !important; margin:0 !important }
+  .return { display:block; margin:40px auto 0; padding:12px }
+  @media (max-width:600px) {
+    .choices { flex-direction:column; align-items:center }
+    [aria-pressed=true] small { display:none }
+  }
+</style>
