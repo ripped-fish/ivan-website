@@ -30,7 +30,7 @@ export default {
 
     try {
       await env.INQUIRY_EMAIL.send({
-        from: 'website@ivanpkchan.com',
+        from: 'website@inquiries.ivanpkchan.com',
         to: inbox,
         replyTo: data.email,
         subject,
